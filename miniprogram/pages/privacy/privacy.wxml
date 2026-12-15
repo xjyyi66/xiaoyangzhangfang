@@ -1,0 +1,19 @@
+<view class="page">
+    <view class="hero">
+        <text class="hero-title">隐私说明</text>
+        <text class="hero-sub">轻记账 v1.0.0 · 更新于 {{updated}}</text>
+    </view>
+
+    <view class="summary card">
+        <text class="summary-text">这是一个个人记账工具。你的账只属于你：数据存在自己手机里，并为跨设备使用同步一份到服务器，不用于任何其他用途。</text>
+    </view>
+
+    <view class="block card" wx:for="{{sections}}" wx:key="id">
+        <text class="block-title">{{item.title}}</text>
+        <text class="block-body">{{item.body}}</text>
+    </view>
+
+    <view class="footnote">
+        <text class="hint">也可通过小程序详情页的「反馈与投诉」联系我们</text>
+    </view>
+</view>

@@ -1,0 +1,90 @@
+.tabbar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 100;
+    display: flex;
+    align-items: stretch;
+    height: 144rpx;
+    padding-bottom: env(safe-area-inset-bottom);
+    border-top: 2rpx solid #f0ece4;
+    background: #ffffff;
+}
+
+.tab-item {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.tab-ico {
+    width: 50rpx;
+    height: 50rpx;
+}
+
+.tab-txt {
+    margin-top: 6rpx;
+    color: #a09a90;
+    font-size: 23rpx;
+    line-height: 1.2;
+}
+
+.tab-txt-on {
+    color: #d85a30;
+}
+
+/* 中间凸起的记账按钮 */
+.tab-plus-slot {
+    display: flex;
+    width: 150rpx;
+    align-items: center;
+    flex-direction: column;
+}
+
+.tab-plus {
+    position: relative;
+    display: flex;
+    width: 112rpx;
+    height: 112rpx;
+    align-items: center;
+    justify-content: center;
+    margin-top: -56rpx;
+    flex-shrink: 0;
+    border: 6rpx solid #f7f3ec;
+    border-radius: 50%;
+    background: #d85a30;
+    box-shadow: 0 8rpx 20rpx rgba(216, 90, 48, 0.3);
+}
+
+.tab-plus-hover {
+    background: #c04d27;
+}
+
+.plus-bar {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    border-radius: 4rpx;
+    background: #ffffff;
+    transform: translate(-50%, -50%);
+}
+
+.plus-h {
+    width: 38rpx;
+    height: 5rpx;
+}
+
+.plus-v {
+    width: 5rpx;
+    height: 38rpx;
+}
+
+.plus-txt {
+    margin-top: 30rpx;
+    color: #a09a90;
+}
+
+/* CSS 绘制的麦克风图标，和现有线性图标同色系 */

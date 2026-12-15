@@ -1,0 +1,90 @@
+<view class="rec-page">
+    <view class="head">
+        <view class="type-switch">
+            <view
+                class="type-item {{type === 'expense' ? 'type-item-on' : ''}}"
+                data-type="expense"
+                bindtap="switchType"
+            >支出</view>
+            <view
+                class="type-item {{type === 'income' ? 'type-item-on' : ''}}"
+                data-type="income"
+                bindtap="switchType"
+            >收入</view>
+        </view>
+
+        <view class="amount-row">
+            <text class="amount-cur num">¥</text>
+            <text class="amount num {{amountEmpty ? 'amount-empty' : ''}}">{{amountText}}</text>
+        </view>
+    </view>
+
+    <view class="sug-row" wx:if="{{suggestions.length}}">
+        <text class="sug-cap">常用</text>
+        <view
+            class="sug-chip"
+            wx:for="{{suggestions}}"
+            wx:key="amount"
+            hover-class="sug-chip-hover"
+            data-amount="{{item.amount}}"
+            bindtap="applySuggestion"
+        >{{item.text}}</view>
+    </view>
+
+    <scroll-view class="cats" scroll-y enable-flex>
+        <view class="cat-grid">
+            <view
+                class="cat {{item.active ? 'cat-on' : ''}}"
+                wx:for="{{categories}}"
+                wx:key="id"
+                data-id="{{item.id}}"
+                bindtap="selectCategory"
+            >
+                <view class="cat-icon">{{item.icon}}</view>
+                <text class="cat-name">{{item.name}}</text>
+            </view>
+        </view>
+    </scroll-view>
+
+    <view class="meta">
+        <picker mode="date" value="{{date}}" end="{{maxDate}}" bindchange="onDateChange">
+            <view class="meta-chip">
+                <text class="meta-text">{{dateLabel}}</text>
+            </view>
+        </picker>
+        <input
+            class="note-input"
+            value="{{note}}"
+            placeholder="备注（可选）"
+            placeholder-class="note-ph"
+            maxlength="40"
+            confirm-type="done"
+            bindinput="onNoteInput"
+        />
+        <view class="meta-del" wx:if="{{isEdit}}" bindtap="remove">删除</view>
+    </view>
+
+    <view class="keypad keypad-safe">
+        <view class="key-row">
+            <view class="key num" data-key="1" hover-class="key-hover" bindtap="pressKey">1</view>
+            <view class="key num" data-key="2" hover-class="key-hover" bindtap="pressKey">2</view>
+            <view class="key num" data-key="3" hover-class="key-hover" bindtap="pressKey">3</view>
+        </view>
+        <view class="key-row">
+            <view class="key num" data-key="4" hover-class="key-hover" bindtap="pressKey">4</view>
+            <view class="key num" data-key="5" hover-class="key-hover" bindtap="pressKey">5</view>
+            <view class="key num" data-key="6" hover-class="key-hover" bindtap="pressKey">6</view>
+        </view>
+        <view class="key-row">
+            <view class="key num" data-key="7" hover-class="key-hover" bindtap="pressKey">7</view>
+            <view class="key num" data-key="8" hover-class="key-hover" bindtap="pressKey">8</view>
+            <view class="key num" data-key="9" hover-class="key-hover" bindtap="pressKey">9</view>
+        </view>
+        <view class="key-row">
+            <view class="key num" data-key="." hover-class="key-hover" bindtap="pressKey">.</view>
+            <view class="key num" data-key="0" hover-class="key-hover" bindtap="pressKey">0</view>
+            <view class="key key-del" data-key="del" hover-class="key-hover" bindtap="pressKey">⌫</view>
+        </view>
+        <view class="save" hover-class="save-hover" bindtap="save">{{saveLabel}}</view>
+    </view>
+</view>

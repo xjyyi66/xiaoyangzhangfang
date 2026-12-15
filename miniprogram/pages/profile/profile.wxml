@@ -1,0 +1,75 @@
+<view class="page">
+    <view class="profile-head">
+        <view class="avatar">记</view>
+        <view class="profile-text">
+            <text class="profile-name">我的小账本</text>
+            <text class="profile-sub">已记录 {{recordCountText}} 笔 · {{dayCountText}} 天</text>
+        </view>
+    </view>
+
+    <view class="stat-row">
+        <view class="stat-card card">
+            <text class="stat-cap">本月支出</text>
+            <text class="stat-num num">¥{{monthExpenseText}}</text>
+        </view>
+        <view class="stat-card card">
+            <text class="stat-cap">累计支出</text>
+            <text class="stat-num num">¥{{lifetimeText}}</text>
+        </view>
+    </view>
+
+    <view class="section">
+        <view class="menu card">
+            <view class="menu-item" hover-class="menu-item-hover" bindtap="goRecurring">
+                <view class="ico-tile">🔁</view>
+                <text class="menu-label">周期账单</text>
+                <text class="menu-value">每月自动记</text>
+                <text class="menu-arrow">›</text>
+            </view>
+            <view class="menu-item" hover-class="menu-item-hover" bindtap="goCategory">
+                <view class="ico-tile">🏷</view>
+                <text class="menu-label">分类管理</text>
+                <text class="menu-value">{{categoryCountText}} 个</text>
+                <text class="menu-arrow">›</text>
+            </view>
+            <view class="menu-item" hover-class="menu-item-hover" bindtap="goStats">
+                <view class="ico-tile">📊</view>
+                <text class="menu-label">数据统计</text>
+                <text class="menu-value">日 · 月 · 年</text>
+                <text class="menu-arrow">›</text>
+            </view>
+            <view class="menu-item" hover-class="menu-item-hover" bindtap="exportCsv">
+                <view class="ico-tile">📤</view>
+                <text class="menu-label">导出为 CSV</text>
+                <text class="menu-value">复制到剪贴板</text>
+                <text class="menu-arrow">›</text>
+            </view>
+        </view>
+    </view>
+
+    <view class="section">
+        <view class="menu card">
+            <view class="menu-item" hover-class="menu-item-hover" bindtap="clearData">
+                <view class="ico-tile">🗑</view>
+                <text class="menu-label menu-danger">清空所有记录</text>
+                <text class="menu-arrow">›</text>
+            </view>
+            <view class="menu-item" hover-class="menu-item-hover" bindtap="goPrivacy">
+                <view class="ico-tile">🔒</view>
+                <text class="menu-label">隐私说明</text>
+                <text class="menu-value">本地 + 云同步</text>
+                <text class="menu-arrow">›</text>
+            </view>
+            <view class="menu-item" hover-class="menu-item-hover" bindtap="about">
+                <view class="ico-tile">ⓘ</view>
+                <text class="menu-label">关于轻记账</text>
+                <text class="menu-value">v1.0.0</text>
+                <text class="menu-arrow">›</text>
+            </view>
+        </view>
+    </view>
+
+    <view class="footnote">
+        <text class="hint">数据本地保存，加密同步到你自己的服务器</text>
+    </view>
+</view>

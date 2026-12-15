@@ -1,0 +1,29 @@
+<view class="tabbar">
+    <view class="tab-item" data-index="0" bindtap="switchTab">
+        <image class="tab-ico" src="{{selected === 0 ? items[0].iconOn : items[0].icon}}" mode="aspectFit" />
+        <text class="tab-txt {{selected === 0 ? 'tab-txt-on' : ''}}">明细</text>
+    </view>
+
+    <view class="tab-item" data-index="1" bindtap="switchTab">
+        <image class="tab-ico" src="{{selected === 1 ? items[1].iconOn : items[1].icon}}" mode="aspectFit" />
+        <text class="tab-txt {{selected === 1 ? 'tab-txt-on' : ''}}">统计</text>
+    </view>
+
+    <view class="tab-plus-slot">
+        <view class="tab-plus" hover-class="tab-plus-hover" bindtap="goRecord">
+            <view class="plus-bar plus-h"></view>
+            <view class="plus-bar plus-v"></view>
+        </view>
+        <text class="tab-txt plus-txt">记账</text>
+    </view>
+
+    <view class="tab-item" data-index="2" bindtap="switchTab">
+        <image class="tab-ico" src="{{selected === 2 ? items[2].iconOn : items[2].icon}}" mode="aspectFit" />
+        <text class="tab-txt {{selected === 2 ? 'tab-txt-on' : ''}}">快记</text>
+    </view>
+
+    <view class="tab-item" data-index="3" bindtap="switchTab">
+        <image class="tab-ico" src="{{selected === 3 ? items[3].iconOn : items[3].icon}}" mode="aspectFit" />
+        <text class="tab-txt {{selected === 3 ? 'tab-txt-on' : ''}}">我的</text>
+    </view>
+</view>

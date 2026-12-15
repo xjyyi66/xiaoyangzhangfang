@@ -1,0 +1,136 @@
+<view class="page">
+    <view class="topbar">
+        <view class="month-nav">
+            <view class="nav-btn" hover-class="nav-btn-hover" bindtap="prevMonth">
+                <view class="chev chev-l"></view>
+            </view>
+            <text class="month-label">{{monthLabel}}</text>
+            <view class="nav-btn {{canGoNext ? '' : 'nav-btn-off'}}" hover-class="nav-btn-hover" bindtap="nextMonth">
+                <view class="chev {{canGoNext ? '' : 'chev-off'}}"></view>
+            </view>
+        </view>
+        <view class="search-btn" hover-class="search-btn-hover" bindtap="goSearch">
+            <view class="ico-search"></view>
+            <text class="search-text">搜索</text>
+        </view>
+    </view>
+
+    <view class="summary card">
+        <view class="summary-main">
+            <text class="summary-cap">本月支出</text>
+            <view class="summary-amount">
+                <text class="cur num">¥</text>
+                <text class="num summary-num">{{summary.expenseText}}</text>
+            </view>
+        </view>
+        <view class="summary-side">
+            <view class="side-item">
+                <text class="side-cap">收入</text>
+                <text class="side-num num">{{summary.incomeText}}</text>
+            </view>
+            <view class="side-item">
+                <text class="side-cap">结余</text>
+                <text class="side-num num">{{summary.balanceText}}</text>
+            </view>
+        </view>
+    </view>
+
+    <view class="view-row">
+        <view class="view-switch">
+            <view class="vs-item {{viewMode === 'list' ? 'vs-on' : ''}}" data-mode="list" bindtap="switchView">明细</view>
+            <view class="vs-item {{viewMode === 'calendar' ? 'vs-on' : ''}}" data-mode="calendar" bindtap="switchView">日历</view>
+        </view>
+        <text class="hint">点击记录可编辑</text>
+    </view>
+
+    <block wx:if="{{viewMode === 'calendar'}}">
+        <view class="cal card">
+            <view class="cal-week">
+                <text class="cal-wd" wx:for="{{weekdays}}" wx:key="*this">{{item}}</text>
+            </view>
+            <view class="cal-row" wx:for="{{weeks}}" wx:key="id">
+                <view
+                    class="cal-cell {{cell.blank ? 'cal-blank' : ''}} {{cell.selected ? 'cal-on' : ''}}"
+                    wx:for="{{item.cells}}"
+                    wx:for-item="cell"
+                    wx:key="key"
+                    data-date="{{cell.date}}"
+                    bindtap="selectDay"
+                >
+                    <text class="cal-day {{cell.selected ? 'cal-day-on' : ''}}" wx:if="{{!cell.blank}}">{{cell.day}}</text>
+                    <view class="cal-dot" wx:if="{{cell.has}}"></view>
+                </view>
+            </view>
+        </view>
+
+        <view class="day-panel">
+            <view class="group-head">
+                <text class="group-date">{{selectedLabel}}</text>
+                <text class="group-sum num" wx:if="{{dayItems.length}}">-{{dayTotalText}}</text>
+            </view>
+            <view class="rows" wx:if="{{dayItems.length}}">
+                <view
+                    class="row"
+                    wx:for="{{dayItems}}"
+                    wx:for-item="rec"
+                    wx:key="id"
+                    data-id="{{rec.id}}"
+                    hover-class="row-hover"
+                    bindtap="editRecord"
+                >
+                    <view class="row-icon">{{rec.icon}}</view>
+                    <view class="row-main">
+                        <view class="row-title">
+                            <text class="row-name">{{rec.name}}</text>
+                            <text class="tag" wx:if="{{rec.isAuto}}">周期</text>
+                        </view>
+                        <text class="row-note" wx:if="{{rec.note}}">{{rec.note}}</text>
+                    </view>
+                    <text class="row-amount num {{rec.isIncome ? 'row-amount-in' : ''}}">{{rec.sign}}{{rec.amountText}}</text>
+                </view>
+            </view>
+            <view class="day-empty" wx:else>
+                <text class="hint">这天还没有记录</text>
+            </view>
+        </view>
+    </block>
+
+    <block wx:else>
+        <view class="list" wx:if="{{!isEmpty}}">
+            <view class="group" wx:for="{{groups}}" wx:key="date">
+                <view class="group-head">
+                    <text class="group-date">{{item.label}}</text>
+                    <text class="group-sum num" wx:if="{{item.showTotal}}">-{{item.expenseText}}</text>
+                </view>
+                <view class="rows">
+                    <view
+                        class="row"
+                        wx:for="{{item.items}}"
+                        wx:for-item="rec"
+                        wx:key="id"
+                        data-id="{{rec.id}}"
+                        hover-class="row-hover"
+                        bindtap="editRecord"
+                    >
+                        <view class="row-icon">{{rec.icon}}</view>
+                        <view class="row-main">
+                            <view class="row-title">
+                                <text class="row-name">{{rec.name}}</text>
+                                <text class="tag" wx:if="{{rec.isAuto}}">周期</text>
+                            </view>
+                            <text class="row-note" wx:if="{{rec.note}}">{{rec.note}}</text>
+                        </view>
+                        <text class="row-amount num {{rec.isIncome ? 'row-amount-in' : ''}}">{{rec.sign}}{{rec.amountText}}</text>
+                    </view>
+                </view>
+            </view>
+        </view>
+
+        <view class="empty-block" wx:else>
+            <view class="empty-icon"></view>
+            <text class="empty-title">这个月还没有记录</text>
+            <text class="empty-desc">花三秒记下第一笔，月底就有账可看了</text>
+            <view class="empty-btn" hover-class="empty-btn-hover" bindtap="goRecord">记一笔</view>
+        </view>
+    </block>
+</view>

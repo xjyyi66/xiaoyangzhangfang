@@ -1,0 +1,89 @@
+.page {
+    padding: 20rpx 32rpx 60rpx;
+}
+
+.kind-switch {
+    display: flex;
+    width: 100%;
+    padding: 6rpx;
+    border-radius: 20rpx;
+    background: #efe9de;
+}
+
+.kind-item {
+    flex: 1;
+    padding: 16rpx 0;
+    border-radius: 16rpx;
+    color: #8c867c;
+    font-size: 26rpx;
+    text-align: center;
+}
+
+.kind-item-on {
+    background: #ffffff;
+    color: #2b2b28;
+    font-weight: 500;
+}
+
+.list {
+    overflow: hidden;
+    margin-top: 24rpx;
+    padding: 0 28rpx;
+}
+
+.item {
+    display: flex;
+    min-height: 112rpx;
+    align-items: center;
+    border-bottom: 2rpx solid #f5f0e7;
+}
+
+.item:last-child {
+    border-bottom: none;
+}
+
+.item-icon {
+    width: 48rpx;
+    flex-shrink: 0;
+    font-size: 30rpx;
+}
+
+.item-name {
+    overflow: hidden;
+    flex: 1;
+    min-width: 0;
+    color: #2b2b28;
+    font-size: 28rpx;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.item-action {
+    margin-left: 12rpx;
+    padding: 16rpx 12rpx;
+    color: #8c867c;
+    font-size: 23rpx;
+}
+
+.item-action-danger {
+    color: #b8552f;
+}
+
+.add-btn {
+    margin-top: 28rpx;
+    padding: 26rpx 0;
+    border: 2rpx dashed #ded6c7;
+    border-radius: 20rpx;
+    color: #8c867c;
+    font-size: 26rpx;
+    text-align: center;
+}
+
+.add-btn-hover {
+    background: #f2ede3;
+}
+
+.footnote {
+    padding: 36rpx 0 0;
+    text-align: center;
+}

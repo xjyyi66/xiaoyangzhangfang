@@ -1,0 +1,43 @@
+<view class="v-page">
+    <view class="v-head">
+        <text class="v-title">快记</text>
+        <text class="v-sub">{{statusText}}</text>
+    </view>
+
+    <view class="v-card {{hasAmount ? 'v-card-on' : ''}}">
+        <view class="v-amount">
+            <text class="v-cur num">¥</text>
+            <text class="v-num num">{{amountText}}</text>
+        </view>
+        <view class="v-meta">
+            <text class="v-note" wx:if="{{note}}">{{note}}</text>
+            <text class="v-note-empty" wx:else>按住下方按钮，说「打车 25」</text>
+        </view>
+    </view>
+
+    <view class="v-cats">
+        <view
+            class="v-chip {{item.id === categoryId ? 'v-chip-on' : ''}}"
+            wx:for="{{categories}}"
+            wx:key="id"
+            data-id="{{item.id}}"
+            bindtap="selectCategory"
+        >
+            <text class="v-chip-ico">{{item.icon}}</text>
+            <text class="v-chip-name">{{item.name}}</text>
+        </view>
+    </view>
+
+    <view class="v-bottom">
+        <view class="v-save {{hasAmount ? '' : 'v-save-off'}}" hover-class="v-save-hover" bindtap="save">记下</view>
+
+        <view
+            class="say-btn {{recording ? 'say-btn-on' : ''}} {{busy ? 'say-btn-busy' : ''}}"
+            bindtouchstart="onVoiceStart"
+            bindtouchend="onVoiceEnd"
+            bindtouchcancel="onVoiceEnd"
+        >
+            <text class="say-txt">{{recording ? '松开 结束' : (busy ? '识别中…' : '按住 说话')}}</text>
+        </view>
+    </view>
+</view>

@@ -1,0 +1,54 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/record/record",
+    "pages/stats/stats",
+    "pages/profile/profile",
+    "pages/voice/voice",
+    "pages/category/category",
+    "pages/search/search",
+    "pages/recurring/recurring",
+    "pages/privacy/privacy"
+  ],
+  "window": {
+    "navigationBarTitleText": "轻记账",
+    "navigationBarBackgroundColor": "#F7F3EC",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#F7F3EC",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#A09A90",
+    "selectedColor": "#D85A30",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "明细",
+        "iconPath": "assets/tab/detail.png",
+        "selectedIconPath": "assets/tab/detail-on.png"
+      },
+      {
+        "pagePath": "pages/stats/stats",
+        "text": "统计",
+        "iconPath": "assets/tab/stats.png",
+        "selectedIconPath": "assets/tab/stats-on.png"
+      },
+      {
+        "pagePath": "pages/voice/voice",
+        "text": "快记"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的",
+        "iconPath": "assets/tab/mine.png",
+        "selectedIconPath": "assets/tab/mine-on.png"
+      }
+    ],
+    "custom": true
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

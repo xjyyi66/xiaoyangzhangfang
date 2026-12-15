@@ -1,0 +1,15 @@
+# 依赖与本地环境
+node_modules/
+.env
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# 小程序本地调试配置
+project.private.config.json
+.workbuddy/
+
+# 系统文件
+.DS_Store
+Thumbs.db

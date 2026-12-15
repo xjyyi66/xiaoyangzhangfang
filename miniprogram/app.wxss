@@ -1,0 +1,110 @@
+page {
+    min-height: 100%;
+    background: #f7f3ec;
+    color: #2b2b28;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", sans-serif;
+}
+
+view,
+text,
+input,
+button,
+picker {
+    box-sizing: border-box;
+}
+
+.num {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum";
+}
+
+.card {
+    background: #ffffff;
+    border: 2rpx solid #efe9de;
+    border-radius: 28rpx;
+}
+
+.card-title {
+    color: #6e6a63;
+    font-size: 24rpx;
+    letter-spacing: 1rpx;
+}
+
+.hint {
+    color: #8c867c;
+    font-size: 22rpx;
+}
+
+.empty-block {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    padding: 100rpx 0 80rpx;
+}
+
+.empty-icon {
+    width: 88rpx;
+    height: 88rpx;
+    border: 4rpx solid #e5ddce;
+    border-radius: 50%;
+}
+
+.empty-title {
+    margin-top: 20rpx;
+    color: #6e6a63;
+    font-size: 28rpx;
+}
+
+.empty-desc {
+    margin-top: 10rpx;
+    color: #8c867c;
+    font-size: 24rpx;
+}
+
+.chev {
+    width: 15rpx;
+    height: 15rpx;
+    border-top: 3rpx solid #6e6a63;
+    border-right: 3rpx solid #6e6a63;
+    transform: rotate(45deg);
+}
+
+.chev-l {
+    transform: rotate(-135deg);
+}
+
+.chev-off {
+    border-color: #d8d1c3;
+}
+
+.ico-search {
+    position: relative;
+    width: 22rpx;
+    height: 22rpx;
+    border: 3rpx solid #8c867c;
+    border-radius: 50%;
+}
+
+.ico-search::after {
+    position: absolute;
+    right: -9rpx;
+    bottom: -3rpx;
+    width: 11rpx;
+    height: 3rpx;
+    border-radius: 2rpx;
+    background: #8c867c;
+    content: "";
+    transform: rotate(45deg);
+}
+
+.ico-tile {
+    display: flex;
+    width: 68rpx;
+    height: 68rpx;
+    align-items: center;
+    flex-shrink: 0;
+    border-radius: 22rpx;
+    background: #f7f3ec;
+    font-size: 30rpx;
+    justify-content: center;
+}

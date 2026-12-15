@@ -1,0 +1,242 @@
+.rec-page {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background: #f7f3ec;
+}
+
+.head {
+    flex-shrink: 0;
+    padding: 20rpx 32rpx 0;
+}
+
+.type-switch {
+    display: flex;
+    width: 240rpx;
+    padding: 6rpx;
+    border-radius: 999rpx;
+    background: #efe9de;
+}
+
+.type-item {
+    flex: 1;
+    padding: 10rpx 0;
+    border-radius: 999rpx;
+    color: #8c867c;
+    font-size: 24rpx;
+    text-align: center;
+}
+
+.type-item-on {
+    background: #ffffff;
+    color: #2b2b28;
+    font-weight: 500;
+}
+
+.amount-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: flex-end;
+    margin-top: 30rpx;
+    padding-bottom: 22rpx;
+    border-bottom: 2rpx solid #e7e0d2;
+}
+
+.amount-cur {
+    margin-right: 12rpx;
+    color: #2b2b28;
+    font-size: 38rpx;
+}
+
+.amount {
+    color: #2b2b28;
+    font-size: 84rpx;
+    font-weight: 600;
+    letter-spacing: -2rpx;
+    line-height: 1.1;
+}
+
+.amount-empty {
+    color: #cdc5b6;
+}
+
+.sug-row {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    padding: 16rpx 32rpx 2rpx;
+}
+
+.sug-cap {
+    margin-right: 14rpx;
+    color: #8c867c;
+    font-size: 20rpx;
+    letter-spacing: 1rpx;
+}
+
+.sug-chip {
+    margin-right: 12rpx;
+    padding: 8rpx 24rpx;
+    border: 2rpx solid #efe9de;
+    border-radius: 999rpx;
+    background: #ffffff;
+    color: #4a4741;
+    font-size: 23rpx;
+    font-variant-numeric: tabular-nums;
+}
+
+.sug-chip-hover {
+    border-color: #d85a30;
+    background: #fbede6;
+    color: #d85a30;
+}
+
+.cats {
+    flex: 1;
+    padding: 18rpx 20rpx 0;
+    overflow: hidden;
+}
+
+.cat-grid {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.cat {
+    display: flex;
+    width: 25%;
+    align-items: center;
+    flex-direction: column;
+    padding: 18rpx 0;
+}
+
+.cat-icon {
+    display: flex;
+    width: 88rpx;
+    height: 88rpx;
+    align-items: center;
+    border: 2rpx solid #efe9de;
+    border-radius: 26rpx;
+    background: #ffffff;
+    font-size: 38rpx;
+    justify-content: center;
+}
+
+.cat-on .cat-icon {
+    border-color: #d85a30;
+    background: #fbede6;
+}
+
+.cat-name {
+    overflow: hidden;
+    max-width: 140rpx;
+    margin-top: 10rpx;
+    color: #8c867c;
+    font-size: 22rpx;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.cat-on .cat-name {
+    color: #d85a30;
+    font-weight: 500;
+}
+
+.meta {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    padding: 14rpx 32rpx;
+}
+
+.meta-chip {
+    display: flex;
+    height: 64rpx;
+    align-items: center;
+    padding: 0 20rpx;
+    border: 2rpx solid #efe9de;
+    border-radius: 16rpx;
+    background: #ffffff;
+}
+
+.meta-text {
+    color: #6e6a63;
+    font-size: 24rpx;
+}
+
+.note-input {
+    flex: 1;
+    height: 64rpx;
+    margin-left: 16rpx;
+    padding: 0 20rpx;
+    border: 2rpx solid #efe9de;
+    border-radius: 16rpx;
+    background: #ffffff;
+    color: #2b2b28;
+    font-size: 24rpx;
+}
+
+.note-ph {
+    color: #c2bbad;
+}
+
+.meta-del {
+    margin-left: 16rpx;
+    padding: 0 4rpx;
+    color: #b8552f;
+    font-size: 24rpx;
+}
+
+.keypad {
+    flex-shrink: 0;
+    padding: 6rpx 6rpx 10rpx;
+    border-top: 2rpx solid #efe9de;
+    background: #ffffff;
+}
+
+.keypad-safe {
+    padding-bottom: calc(10rpx + env(safe-area-inset-bottom));
+}
+
+.key-row {
+    display: flex;
+}
+
+.key {
+    flex: 1;
+    height: 96rpx;
+    margin: 4rpx;
+    border-radius: 16rpx;
+    color: #2b2b28;
+    font-size: 36rpx;
+    line-height: 96rpx;
+    text-align: center;
+    transition: transform 0.06s ease, background 0.06s ease;
+}
+
+.key-hover {
+    background: #efe9de;
+    transform: scale(0.94);
+}
+
+.key-del {
+    color: #8c867c;
+    font-size: 30rpx;
+}
+
+.save {
+    height: 92rpx;
+    margin: 10rpx 10rpx 0;
+    border-radius: 20rpx;
+    background: #d85a30;
+    color: #ffffff;
+    font-size: 30rpx;
+    font-weight: 500;
+    letter-spacing: 4rpx;
+    line-height: 92rpx;
+    text-align: center;
+}
+
+.save-hover {
+    background: #c04d27;
+}

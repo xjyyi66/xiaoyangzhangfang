@@ -1,0 +1,172 @@
+<view class="page">
+    <view class="mode-switch">
+        <view
+            class="mode-item {{mode === item.key ? 'mode-on' : ''}}"
+            wx:for="{{modes}}"
+            wx:key="key"
+            data-mode="{{item.key}}"
+            bindtap="switchMode"
+        >{{item.label}}</view>
+    </view>
+
+    <view class="topbar">
+        <view class="nav-btn" hover-class="nav-btn-hover" bindtap="prevPeriod">
+            <view class="chev chev-l"></view>
+        </view>
+        <picker wx:if="{{mode === 'day'}}" mode="date" value="{{dateStr}}" end="{{today}}" bindchange="onDatePick">
+            <text class="month-label">{{navLabel}}</text>
+        </picker>
+        <text class="month-label" wx:else>{{navLabel}}</text>
+        <view class="nav-btn {{canNext ? '' : 'nav-btn-off'}}" hover-class="nav-btn-hover" bindtap="nextPeriod">
+            <view class="chev {{canNext ? '' : 'chev-off'}}"></view>
+        </view>
+    </view>
+
+    <view class="hero card">
+        <text class="hero-cap">{{periodLabel}}</text>
+        <view class="hero-amount">
+            <text class="cur num">¥</text>
+            <text class="num hero-num">{{totalText}}</text>
+        </view>
+        <text class="compare {{compareUp ? 'compare-up' : 'compare-down'}}" wx:if="{{compareText}}">{{compareText}}</text>
+        <view class="hero-rows">
+            <view class="hero-cell">
+                <text class="cell-cap">收入</text>
+                <text class="cell-num num">{{incomeText}}</text>
+            </view>
+            <view class="hero-cell">
+                <text class="cell-cap">结余</text>
+                <text class="cell-num num">{{balanceText}}</text>
+            </view>
+            <view class="hero-cell">
+                <text class="cell-cap">笔数</text>
+                <text class="cell-num num">{{countText}}</text>
+            </view>
+            <view class="hero-cell">
+                <text class="cell-cap">{{avgLabel}}</text>
+                <text class="cell-num num">{{avgText}}</text>
+            </view>
+        </view>
+    </view>
+
+    <view class="donut-card card">
+        <view class="donut-wrap">
+            <view class="donut-ring" style="background: {{conicStyle}}"></view>
+            <view class="donut-hole"></view>
+            <view class="donut-center">
+                <text class="dc-cap">支出</text>
+                <text class="dc-num num">¥{{totalText}}</text>
+            </view>
+        </view>
+
+        <view class="legend" wx:if="{{hasData}}">
+            <view
+                class="lg-row"
+                wx:for="{{legend}}"
+                wx:key="id"
+                hover-class="lg-row-hover"
+                data-id="{{item.id}}"
+                bindtap="goCategoryDetail"
+            >
+                <view class="lg-dot" style="background: {{item.color}}"></view>
+                <text class="lg-name">{{item.name}}</text>
+                <text class="lg-pct num">{{item.percentText}}</text>
+                <text class="lg-amount num">{{item.amountText}}</text>
+                <text class="lg-arrow">›</text>
+            </view>
+        </view>
+        <view class="donut-empty" wx:else>
+            <text class="empty-title">{{emptyText}}</text>
+            <text class="hint donut-empty-sub">记几笔就能看到分类构成</text>
+        </view>
+    </view>
+
+    <block wx:if="{{mode === 'month'}}">
+        <view class="budget card" bindtap="editBudget" hover-class="card-hover">
+            <view class="budget-head">
+                <text class="card-title">🎯 本月预算</text>
+                <text class="budget-edit" wx:if="{{!budgetSet}}">去设置</text>
+            </view>
+            <view class="budget-value" wx:if="{{budgetSet}}">
+                <text class="budget-num num">¥{{budgetText}}</text>
+                <text class="budget-left {{budgetOver ? 'budget-left-over' : ''}}">剩余 ¥{{budgetLeftText}}</text>
+            </view>
+            <view class="budget-empty" wx:else>
+                <text class="hint">还没有设置预算，点这里定一个上限</text>
+            </view>
+            <view class="track" wx:if="{{budgetSet}}">
+                <view class="track-fill {{budgetOver ? 'track-over' : ''}}" style="width: {{usedPercent}}%"></view>
+            </view>
+        </view>
+
+        <view class="block card">
+            <view class="block-head">
+                <text class="card-title">📈 近半年支出</text>
+                <text class="hint">含本月</text>
+            </view>
+            <view class="bars" wx:if="{{trendHasData}}">
+                <view class="bar-col" wx:for="{{trend}}" wx:key="key">
+                    <view class="bar bar-6 {{item.active ? 'bar-on' : ''}}" style="height: {{item.height}}rpx"></view>
+                    <text class="bar-label">{{item.label}}</text>
+                </view>
+            </view>
+            <view class="block-empty" wx:else>
+                <text class="hint">近半年还没有记录</text>
+            </view>
+        </view>
+    </block>
+
+    <block wx:elif="{{mode === 'year'}}">
+        <view class="block card">
+            <view class="block-head">
+                <text class="card-title">📅 各月支出</text>
+                <text class="hint">点柱子看当月</text>
+            </view>
+            <view class="bars">
+                <view
+                    class="bar-col"
+                    wx:for="{{months}}"
+                    wx:key="key"
+                    hover-class="bar-col-hover"
+                    data-month="{{item.month}}"
+                    bindtap="pickMonth"
+                >
+                    <view class="bar bar-12 {{item.active ? 'bar-on' : ''}}" style="height: {{item.height}}rpx"></view>
+                    <text class="bar-label">{{item.label}}</text>
+                </view>
+            </view>
+        </view>
+    </block>
+
+    <block wx:else>
+        <view class="block card">
+            <view class="block-head">
+                <text class="card-title">🧾 当天流水</text>
+                <text class="hint" wx:if="{{dayItems.length}}">点击可编辑</text>
+            </view>
+
+            <view wx:if="{{dayItems.length}}">
+                <view
+                    class="row"
+                    wx:for="{{dayItems}}"
+                    wx:key="id"
+                    data-id="{{item.id}}"
+                    hover-class="row-hover"
+                    bindtap="editRecord"
+                >
+                    <view class="row-icon">{{item.icon}}</view>
+                    <view class="row-main">
+                        <text class="row-name">{{item.name}}</text>
+                        <text class="row-note" wx:if="{{item.note}}">{{item.note}}</text>
+                    </view>
+                    <text class="row-amount num {{item.isIncome ? 'row-amount-in' : ''}}">{{item.sign}}{{item.amountText}}</text>
+                </view>
+            </view>
+
+            <view class="day-empty" wx:else>
+                <text class="empty-title">这天没有记录</text>
+                <view class="day-empty-btn" hover-class="btn-hover" bindtap="goRecord">记一笔</view>
+            </view>
+        </view>
+    </block>
+</view>

@@ -1,0 +1,107 @@
+<view class="page">
+    <view class="intro">
+        <text class="intro-title">自动记固定支出</text>
+        <text class="intro-desc">房租、会员、话费这类每月固定的，到日子自动生成一笔，生成后还能改。</text>
+    </view>
+
+    <view class="form card" wx:if="{{formVisible}}">
+        <view class="form-head">
+            <text class="form-title">{{formTitle}}</text>
+            <text class="form-cancel" bindtap="closeForm">取消</text>
+        </view>
+
+        <view class="type-switch">
+            <view
+                class="type-item {{formType === 'expense' ? 'type-item-on' : ''}}"
+                data-type="expense"
+                bindtap="switchFormType"
+            >支出</view>
+            <view
+                class="type-item {{formType === 'income' ? 'type-item-on' : ''}}"
+                data-type="income"
+                bindtap="switchFormType"
+            >收入</view>
+        </view>
+
+        <view class="field">
+            <text class="field-label">金额</text>
+            <input
+                class="field-input num"
+                type="digit"
+                value="{{formAmount}}"
+                placeholder="0.00"
+                placeholder-class="field-ph"
+                bindinput="onAmountInput"
+            />
+        </view>
+
+        <view class="field">
+            <text class="field-label">说明</text>
+            <input
+                class="field-input"
+                value="{{formNote}}"
+                placeholder="例如 房租、视频会员"
+                placeholder-class="field-ph"
+                maxlength="20"
+                bindinput="onNoteInput"
+            />
+        </view>
+
+        <picker range="{{catNames}}" value="{{catIndex}}" bindchange="onCategoryChange">
+            <view class="field">
+                <text class="field-label">分类</text>
+                <view class="field-value">
+                    <text class="field-text">{{catNames[catIndex]}}</text>
+                    <text class="field-arrow">›</text>
+                </view>
+            </view>
+        </picker>
+
+        <picker range="{{days}}" value="{{formDayIndex}}" bindchange="onDayChange">
+            <view class="field">
+                <text class="field-label">每月</text>
+                <view class="field-value">
+                    <text class="field-text">{{formDayText}}</text>
+                    <text class="field-arrow">›</text>
+                </view>
+            </view>
+        </picker>
+
+        <view class="form-actions">
+            <view class="btn-danger" wx:if="{{editId}}" bindtap="removeItem" data-id="{{editId}}">删除</view>
+            <view class="btn-primary" hover-class="btn-primary-hover" bindtap="saveForm">保存</view>
+        </view>
+    </view>
+
+    <view class="list card" wx:if="{{list.length}}">
+        <view class="item" wx:for="{{list}}" wx:key="id">
+            <view class="item-tap" data-id="{{item.id}}" bindtap="openEdit">
+                <view class="item-icon">{{item.icon}}</view>
+                <view class="item-main">
+                    <text class="item-name">{{item.name}}</text>
+                    <text class="item-sub">{{item.dayText}}<text wx:if="{{item.note}}"> · {{item.note}}</text></text>
+                </view>
+            </view>
+            <text class="item-amount num {{item.isIncome ? 'item-amount-in' : ''}}">{{item.sign}}{{item.amountText}}</text>
+            <switch
+                class="item-switch"
+                checked="{{item.enabled}}"
+                color="#d85a30"
+                data-id="{{item.id}}"
+                bindchange="toggleEnable"
+            />
+        </view>
+    </view>
+
+    <view class="empty-block" wx:elif="{{!formVisible}}">
+        <view class="empty-icon"></view>
+        <text class="empty-title">还没有周期账单</text>
+        <text class="empty-desc">把每月固定的那几笔设进来，省掉重复录入</text>
+    </view>
+
+    <view class="add-btn" wx:if="{{!formVisible}}" hover-class="add-btn-hover" bindtap="openAdd">＋ 新增周期账单</view>
+
+    <view class="footnote">
+        <text class="hint">默认最多设到 28 号，避免月末天数不一致</text>
+    </view>
+</view>

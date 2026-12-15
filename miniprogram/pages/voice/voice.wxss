@@ -1,0 +1,167 @@
+.v-page {
+    display: flex;
+    min-height: 100vh;
+    padding: 40rpx 40rpx 0;
+    box-sizing: border-box;
+    flex-direction: column;
+    padding-bottom: calc(24rpx + 144rpx + env(safe-area-inset-bottom));
+    background: #f7f3ec;
+}
+
+.v-head {
+    display: flex;
+    align-items: baseline;
+    flex-direction: column;
+}
+
+.v-title {
+    color: #2b2b28;
+    font-size: 40rpx;
+    font-weight: 600;
+}
+
+.v-sub {
+    margin-top: 10rpx;
+    color: #8c867c;
+    font-size: 23rpx;
+    line-height: 1.5;
+}
+
+/* 结果卡 */
+.v-card {
+    margin-top: 32rpx;
+    padding: 36rpx 32rpx;
+    border: 2rpx solid #efe9de;
+    border-radius: 24rpx;
+    background: #ffffff;
+}
+
+.v-card-on {
+    border-color: #f0ddd4;
+    background: #fdf6f2;
+}
+
+.v-amount {
+    display: flex;
+    align-items: baseline;
+}
+
+.v-cur {
+    margin-right: 8rpx;
+    color: #8a4a32;
+    font-size: 30rpx;
+}
+
+.v-num {
+    color: #2b2b28;
+    font-size: 68rpx;
+    font-weight: 600;
+}
+
+.v-meta {
+    margin-top: 10rpx;
+}
+
+.v-note {
+    color: #8a4a32;
+    font-size: 25rpx;
+}
+
+.v-note-empty {
+    color: #c2bbad;
+    font-size: 23rpx;
+}
+
+/* 分类 */
+.v-cats {
+    display: flex;
+    margin-top: 26rpx;
+    flex-wrap: wrap;
+}
+
+.v-chip {
+    display: flex;
+    align-items: center;
+    margin: 0 12rpx 12rpx 0;
+    padding: 12rpx 22rpx;
+    border: 2rpx solid #efe9de;
+    border-radius: 999rpx;
+    background: #ffffff;
+}
+
+.v-chip-on {
+    border-color: #d85a30;
+    background: #fbede6;
+}
+
+.v-chip-ico {
+    margin-right: 6rpx;
+    font-size: 22rpx;
+}
+
+.v-chip-name {
+    color: #6e6a63;
+    font-size: 22rpx;
+}
+
+.v-chip-on .v-chip-name {
+    color: #d85a30;
+}
+
+/* 底部操作区 */
+.v-bottom {
+    margin-top: auto;
+    padding-top: 24rpx;
+}
+
+.v-save {
+    margin-bottom: 20rpx;
+    padding: 26rpx 0;
+    border-radius: 22rpx;
+    background: #d85a30;
+    color: #ffffff;
+    font-size: 30rpx;
+    letter-spacing: 4rpx;
+    text-align: center;
+    transition: background 0.15s ease;
+}
+
+.v-save-hover {
+    background: #c04d27;
+}
+
+.v-save-off {
+    background: #e3d7cd;
+}
+
+/* 按住说话 */
+.say-btn {
+    display: flex;
+    height: 108rpx;
+    align-items: center;
+    justify-content: center;
+    border: 2rpx solid #e7e0d2;
+    border-radius: 22rpx;
+    background: #ffffff;
+    transition: all 0.15s ease;
+}
+
+.say-btn-on {
+    border-color: #d85a30;
+    background: #d85a30;
+    box-shadow: 0 0 0 12rpx rgba(216, 90, 48, 0.12);
+}
+
+.say-btn-busy {
+    opacity: 0.6;
+}
+
+.say-txt {
+    color: #6e6a63;
+    font-size: 30rpx;
+    letter-spacing: 2rpx;
+}
+
+.say-btn-on .say-txt {
+    color: #ffffff;
+}

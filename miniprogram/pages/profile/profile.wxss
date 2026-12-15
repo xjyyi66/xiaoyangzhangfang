@@ -1,0 +1,120 @@
+.page {
+    padding: 24rpx 32rpx 0;
+    padding-bottom: calc(60rpx + 144rpx + env(safe-area-inset-bottom));
+}
+
+.profile-head {
+    display: flex;
+    align-items: center;
+    padding: 20rpx 8rpx 36rpx;
+}
+
+.avatar {
+    display: flex;
+    width: 104rpx;
+    height: 104rpx;
+    align-items: center;
+    border-radius: 30rpx;
+    background: #d85a30;
+    color: #ffffff;
+    font-size: 40rpx;
+    font-weight: 500;
+    justify-content: center;
+}
+
+.profile-text {
+    display: flex;
+    flex-direction: column;
+    margin-left: 24rpx;
+}
+
+.profile-name {
+    color: #2b2b28;
+    font-size: 34rpx;
+    font-weight: 500;
+}
+
+.profile-sub {
+    margin-top: 8rpx;
+    color: #8c867c;
+    font-size: 23rpx;
+}
+
+.stat-row {
+    display: flex;
+}
+
+.stat-card {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 28rpx;
+}
+
+.stat-card:first-child {
+    margin-right: 20rpx;
+}
+
+.stat-cap {
+    color: #8c867c;
+    font-size: 22rpx;
+}
+
+.stat-num {
+    margin-top: 12rpx;
+    color: #2b2b28;
+    font-size: 36rpx;
+    font-weight: 600;
+}
+
+.section {
+    margin-top: 24rpx;
+}
+
+.menu {
+    overflow: hidden;
+    padding: 0 28rpx;
+}
+
+.menu-item {
+    display: flex;
+    min-height: 124rpx;
+    align-items: center;
+    border-bottom: 2rpx solid #f5f0e7;
+}
+
+.menu-item:last-child {
+    border-bottom: none;
+}
+
+.menu-item-hover {
+    background: #fdfbf7;
+}
+
+.menu-label {
+    flex: 1;
+    margin-left: 20rpx;
+    color: #2b2b28;
+    font-size: 28rpx;
+}
+
+.menu-danger {
+    color: #c0392b;
+}
+
+.menu-value {
+    margin-right: 6rpx;
+    color: #8c867c;
+    font-size: 23rpx;
+}
+
+.menu-arrow {
+    margin-left: 6rpx;
+    color: #cdc5b6;
+    font-size: 28rpx;
+}
+
+.footnote {
+    padding: 44rpx 0 8rpx;
+    text-align: center;
+}
